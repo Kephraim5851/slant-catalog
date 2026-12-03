@@ -1,0 +1,5 @@
+#!/bin/sh
+# Staged-file gate: no tooling names, no medical words, no doc links (CONTRIBUTING.md).
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+/usr/bin/env python3 "$ROOT/tools/attribution_grep.py" --staged

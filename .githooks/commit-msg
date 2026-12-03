@@ -1,0 +1,6 @@
+#!/bin/sh
+# Commit-message gate: rejects tooling names, medical words, doc links and any attribution
+# trailer, whichever tool added it.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+/usr/bin/env python3 "$ROOT/tools/attribution_grep.py" --msg "$1"
